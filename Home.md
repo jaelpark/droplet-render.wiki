@@ -2,8 +2,10 @@
 Volumetric cloud modeling and rendering for Blender.
 
 [![Preliminary test render](http://users.jyu.fi/~jaelpark/gitres/test_feature1_advection_720p.png)](http://users.jyu.fi/~jaelpark/gitres/test_feature1_advection_720p.png)
+_Preliminary test render. Setting and nodes below._
 
-![Basemesh for the above render](http://users.jyu.fi/~jaelpark/gitres/test_feature1_basemesh_720p.png)
+[![Basemesh for the above render](http://users.jyu.fi/~jaelpark/gitres/test_feature1_basemesh_720p.png)](http://users.jyu.fi/~jaelpark/gitres/test_feature1_basemesh_720p.png)
+_Sculpted basemesh for the render_
 
 ## Features
 - <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then seamlessly exported, after which they are converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
