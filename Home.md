@@ -4,6 +4,9 @@ Volumetric cloud modeling and rendering for Blender.
 [![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)
 _A simple example render. Setting and nodes below._
 
+[![Blender viewport](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)
+_Viewport of the scene. The missing background was quickly hacked in by rotating and compositing the original render._
+
 ## Features
 - <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then seamlessly exported, after which they are converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
 
