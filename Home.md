@@ -1,11 +1,8 @@
 # Droplet-render
 Volumetric cloud modeling and rendering for Blender.
 
-[![Preliminary test render](http://users.jyu.fi/~jaelpark/gitres/test_feature1_advection_720p.png)](http://users.jyu.fi/~jaelpark/gitres/test_feature1_advection_720p.png)
-_Preliminary test render. Setting and nodes below._
-
-[![Basemesh for the above render](http://users.jyu.fi/~jaelpark/gitres/test_feature1_basemesh_720p.png)](http://users.jyu.fi/~jaelpark/gitres/test_feature1_basemesh_720p.png)
-_Sculpted basemesh for the render_
+[![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)
+_A simple example render. Setting and nodes below._
 
 ## Features
 - <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then seamlessly exported, after which they are converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
@@ -23,7 +20,7 @@ _Basic tonemapping setup for the final look_
 
 Being relatively new the project is highly WIP. To achieve the desired high realism current focus is to improve the tools for cloud modeling. This also involves lots of time consuming testing with different parameters and potential approaches. Documentation and examples will be added later, when the project is considered ready for public testing.
 
-Improvements to the rendering side will follow the modeling progress. Current implementation is a brute-force Monte-Carlo path tracer with basic hierarchial and MIS optimizations. The renderer is currently CPU-only. However, the code is purposely compact and independend of OpenVDB or any other libraries, and as such readily portable to GPU.
+Improvements to the rendering side will follow the modeling progress. Current implementation is a brute-force Monte-Carlo path tracer with basic hierarchial and MIS optimizations. The renderer is currently CPU-only. However, the code is purposely compact and independend of OpenVDB or (optionally) any other libraries, and as such readily portable to GPU.
 
 Note that Droplet does not apply any tonemapping or gamma correction. For correct results these will always have to be done manually afterwards. It is advisable to do all the testing with blender started from a terminal. Uncached displacement and advection steps may depending on the resolution and complexity take a significant portion of time, and before rendering starts, the engine does not provide any additional feedback besides stdout.
 
@@ -35,6 +32,7 @@ Only Linux operating systems on x86_64 are currently supported. It should be pos
     - openvdb
     - tbb
     - python3.5 + numpy
+    - embree (optional, for occlusion testing)
     - cmake
 
 2. Create a build directory, for example:
