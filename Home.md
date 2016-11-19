@@ -16,7 +16,7 @@ No temporary files, render targets or additional export steps required. Works wi
 _Nodes for the surface displacement and fog advection_
 
 ![Compositor nodes](http://users.jyu.fi/~jaelpark/gitres/nodes2_crop.png)
-_Basic tonemapping setup for the final look_
+_Basic tonemapping setup for the final look. Additional effects for vignetting etc. omitted here._
 
 Being relatively new the project is highly WIP. To achieve the desired high realism current focus is to improve the tools for cloud modeling. This also involves lots of time consuming testing with different parameters and potential approaches. Documentation and examples will be added later, when the project is considered ready for public testing.
 
