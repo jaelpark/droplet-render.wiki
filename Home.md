@@ -1,31 +1,25 @@
 # Droplet-render
 Volumetric cloud modeling and rendering for Blender.
 
-[![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_1440p.jpg)
-_A simple example render. Setting and nodes below._
+[![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-d.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-d.jpg)
+_Test render in compositor after tonemapping._
 
-[![Blender viewport](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_viewport.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet_feature2_viewport.jpg)
-_Viewport of the scene. The missing background was quickly hacked in by rotating and compositing the original render._
+[![Blender viewport](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-dv.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-dv.jpg)
+_Blender view showing the scene and the node setup for the render above._
 
 ## Features
-- <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then seamlessly exported, after which they are converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
+- <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then internally converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
 
 - <b>Physically based cloud rendering.</b> A render engine specifically designed for volumetric rendering. Hybrid code for simultaneous distance field and fog volume sampling. Full global illumination with sky lighting. Mie phase sampling with spectral approximation. Every step from modeling to rendering is highly multithreaded and vectorized. Efficient parallel acceleration is achieved using Intel's TBB library.
 
 - <b>Full blender integration with seamless data export/import.</b>
 No temporary files, render targets or additional export steps required. Works with official Blender builds starting from 2.77.
 
-![Scene construction nodes](http://users.jyu.fi/~jaelpark/gitres/nodes1_crop.png)
-_Nodes for the surface displacement and fog advection_
-
-![Compositor nodes](http://users.jyu.fi/~jaelpark/gitres/nodes2_crop.png)
-_Basic tonemapping setup for the final look. Additional effects for vignetting etc. omitted here._
-
 Being relatively new the project is highly WIP. To achieve the desired high realism current focus is to improve the tools for cloud modeling. This also involves lots of time consuming testing with different parameters and potential approaches. Documentation and examples will be added later, when the project is considered ready for public testing.
 
-Improvements to the rendering side will follow the modeling progress. Current implementation is a brute-force Monte-Carlo path tracer with basic hierarchial and MIS optimizations. The renderer is currently CPU-only. However, the code is purposely compact and independend of OpenVDB or (optionally) any other libraries, and as such readily portable to GPU.
+Improvements to the rendering side will follow the modeling progress. Current implementation is a brute-force Monte-Carlo path tracer with basic hierarchical and MIS optimizations. The renderer is currently CPU-only. However, the code is purposely compact and independent of OpenVDB or (optionally) any other libraries, and as such readily portable to GPU.
 
-Note that Droplet does not apply any tonemapping or gamma correction. For correct results these will always have to be done manually afterwards. It is advisable to do all the testing with blender started from a terminal. Uncached displacement and advection steps may depending on the resolution and complexity take a significant portion of time, and before rendering starts, the engine does not provide any additional feedback besides stdout.
+Note that Droplet does not apply any tone mapping or gamma correction. For correct results these will always have to be done manually afterwards. It is advisable to do all the testing with blender started from a terminal. Uncached displacement and advection steps may depending on the resolution and complexity take a significant portion of time, and before rendering starts, the engine does not provide any additional feedback besides stdout.
 
 ## Installation
 Only Linux operating systems on x86_64 are currently supported. It should be possible to also build and work on Windows, although testing has been less active recently.
