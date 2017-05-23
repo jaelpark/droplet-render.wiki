@@ -2,10 +2,10 @@
 Volumetric cloud modeling and rendering for Blender.
 
 [![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-d.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-d.jpg)
-_Test render in compositor after tonemapping._
+_Test render in compositor after tone mapping._
 
 [![Blender viewport](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-dv.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-dv.jpg)
-_Blender view showing the scene and the node setup for the render above._
+_Blender screenshot showing the scene and the node setup for the render above._
 
 ## Features
 - <b>Node based approach to implicit surface and fog volume modeling.</b> Initial properties for clouds, fog and velocity fields are modeled with Blender. Surfaces and particle systems are then internally converted, modified and stored sparsely with OpenVDB grids. Nodes for typical surface and volume operations, such as displacement, composition and advection are provided.
@@ -19,7 +19,7 @@ Being relatively new the project is highly WIP. To achieve the desired high real
 
 Improvements to the rendering side will follow the modeling progress. Current implementation is a brute-force Monte-Carlo path tracer with basic hierarchical and MIS optimizations. The renderer is currently CPU-only. However, the code is purposely compact and independent of OpenVDB or (optionally) any other libraries, and as such readily portable to GPU.
 
-Note that Droplet does not apply any tone mapping or gamma correction. For correct results these will always have to be done manually afterwards. It is advisable to do all the testing with blender started from a terminal. Uncached displacement and advection steps may depending on the resolution and complexity take a significant portion of time, and before rendering starts, the engine does not provide any additional feedback besides stdout.
+Note that Droplet does not apply any tone mapping or gamma correction. For correct results these will always have to be done manually afterwards. It is advisable to do all the testing with blender started from a terminal. Uncached displacement and advection steps may depending on the resolution and complexity take a significant portion of time, and before the actual rendering starts, the engine does not currently provide any additional feedback besides stdout.
 
 ## Installation
 Only Linux operating systems on x86_64 are currently supported. It should be possible to also build and work on Windows, although testing has been less active recently.
