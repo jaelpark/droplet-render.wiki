@@ -1,7 +1,7 @@
 # Droplet-render
 Volumetric cloud modeling and rendering for Blender.
 
-[![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet-test-300517-h.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-240517-d.jpg)
+[![A simple example render](http://users.jyu.fi/~jaelpark/gitres/droplet-test-300517-h.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-300517-h.jpg)
 _Test render in compositor after tone mapping._
 
 [![Alternative lighting](http://users.jyu.fi/~jaelpark/gitres/droplet-test-280517-h.jpg)](http://users.jyu.fi/~jaelpark/gitres/droplet-test-280517-h.jpg)
